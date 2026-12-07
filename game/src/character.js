@@ -45,6 +45,16 @@ export const createCharacter = () => {
       if (x < 640) facing = 1; else facing = -1;
       facing = clamp(facing, -1, 1) || 1;
     },
+    reset(startX = 150, floorY = FLOOR_Y) {
+      x = startX;
+      y = floorY;
+      destX = startX;
+      moving = false;
+      action = null;
+      facing = 1;
+      itemShown = null;
+      dustSteps = [];
+    },
     act(hot, type, dur, onEnd, faceDir = null) {
       action = { hot, type, t: 0, dur, onEnd };
       moving = false;

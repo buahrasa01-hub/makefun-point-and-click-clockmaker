@@ -7,6 +7,9 @@ export const HOTSPOTS = [
   { id: 'window', label: 'Round Window', kind: 'window', x: 279, y: 164, w: 172, h: 172, standX: 440, phase: 2.1 },
   { id: 'grandfather', label: 'Grandfather Clock', kind: 'clock', x: 800, y: 138, w: 172, h: 412, standX: 872, phase: 3.4 },
   { id: 'bell', label: 'Brass Bell', kind: 'bell', x: 1046, y: 226, w: 82, h: 84, standX: 1078, phase: 4.2 },
+  { id: 'clockKey', label: 'Dropped Brass Key', kind: 'clockKey', x: 914, y: 506, w: 46, h: 32, standX: 900, phase: 4.8 },
+  { id: 'loftHatch', label: 'Locked Loft Hatch', kind: 'hatch', x: 1018, y: 62, w: 148, h: 86, standX: 1050, phase: 2.8 },
+  { id: 'speakingTube', label: 'Speaking Tube', kind: 'tube', x: 394, y: 282, w: 62, h: 105, standX: 482, phase: 5.1 },
 ];
 
 const W = 1280;
@@ -580,7 +583,8 @@ export const createScene = () => {
     if (world.mode !== 'play') return;
     const list = HOTSPOTS.map((h) => h.id === 'oilcan' ? oilHot() : h)
       .filter((h) => !(h.id === 'oilcan' && world.oilTaken && world.drawerOpen > 0.5))
-      .filter((h) => !(h.id === 'drawer' && world.drawerOpen > 0.5));
+      .filter((h) => !(h.id === 'drawer' && world.drawerOpen > 0.5))
+      .filter((h) => !(h.id === 'clockKey' && (!world.clockKeyReady || world.brassKeyTaken)));
     for (const hs of list) {
       const pulse = 0.62 + 0.38 * Math.sin(time * 2.2 + hs.phase);
       const active = hs.id === hoverId;
@@ -706,6 +710,22 @@ export const createScene = () => {
       drawShelf(ctx, 64, 420, 190, ['book', 'jar']);
       drawGrandfather(ctx, world);
       drawBench(ctx, world);
+      if (world.clockKeyReady && !world.brassKeyTaken) {
+        ctx.save(); ctx.shadowColor = 'rgba(255,214,112,.9)'; ctx.shadowBlur = 12;
+        ctx.strokeStyle = '#f5ce70'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(932, 511); ctx.lineTo(950, 511); ctx.moveTo(945, 511); ctx.lineTo(945, 519); ctx.moveTo(939, 511); ctx.lineTo(939, 516); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,225,140,.65)'; ctx.beginPath(); ctx.arc(933, 511, 5, 0, 6.283); ctx.fill(); ctx.restore();
+      }
+      ctx.fillStyle = '#32271e';
+      rr(ctx, 1030, 72, 126, 68, 12); ctx.fill();
+      ctx.strokeStyle = 'rgba(225,181,111,0.88)'; ctx.lineWidth = 4;
+      rr(ctx, 1030, 72, 126, 68, 12); ctx.stroke();
+      ctx.strokeStyle = 'rgba(220,190,142,0.55)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(1048, 105); ctx.lineTo(1138, 105); ctx.stroke();
+      ctx.fillStyle = '#e5b85f'; ctx.beginPath(); ctx.arc(1094, 119, 7, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = '#ba8e4b'; ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.moveTo(425, 272); ctx.lineTo(425, 346); ctx.lineTo(450, 366); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(451, 366, 15, 10, 0.25, 0, 6.283); ctx.stroke();
       // step stool by the bell
       ctx.fillStyle = '#3a2416';
       rr(ctx, 1040, 520, 90, 44, 6); ctx.fill();
@@ -728,8 +748,13 @@ export const createScene = () => {
     },
     hotspotAt(x, y) {
       const drawerOpen = !!(wstate && wstate.drawerOpen > 0.5);
+      const keyHotspot = HOTSPOTS.find((hotspot) => hotspot.id === 'clockKey');
+      if (wstate && wstate.clockKeyReady && !wstate.brassKeyTaken
+        && x >= keyHotspot.x && x <= keyHotspot.x + keyHotspot.w
+        && y >= keyHotspot.y && y <= keyHotspot.y + keyHotspot.h) return 'clockKey';
       for (const hs of HOTSPOTS) {
         if (drawerOpen && hs.id === 'drawer') continue;
+        if (hs.id === 'clockKey' && !(wstate && wstate.clockKeyReady && !wstate.brassKeyTaken)) continue;
         const inHs = x >= hs.x && x <= hs.x + hs.w && y >= hs.y && y <= hs.y + hs.h;
         if (inHs && hs.id !== 'oilcan') return hs.id;
       }

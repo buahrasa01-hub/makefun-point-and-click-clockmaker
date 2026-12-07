@@ -1,15 +1,18 @@
 // inventory.js — the leather inventory strip. Items can be selected with a click
-// (or keys 1-3) and then "used" on hotspots. Painted, with a little glow on the
+// (or keys 1-5) and then "used" on hotspots. Painted, with a little glow on the
 // selected item and hover tooltips.
 
 export const ITEMS = {
   brassKey: { name: 'Brass Key', short: 'Key', color: '#f2c66d' },
   oilCan: { name: 'Oil Can', short: 'Oil', color: '#b03a28' },
+  lens: { name: 'Telescope Lens', short: 'Lens', color: '#9bd9e8' },
+  rope: { name: 'Coil of Rope', short: 'Rope', color: '#d4b276' },
   windingKey: { name: 'Winding Key', short: 'Winder', color: '#f2c66d' },
 };
 
-const SLOT_X = 946;
-const SLOT_W = 296;
+const SLOT_X = 734;
+const SLOT_W = 520;
+const SLOT_COUNT = 5;
 const SLOT_H = 64;
 const SLOT_Y = 24;
 const SLOT_GAP = 8;
@@ -28,6 +31,7 @@ export const createInventory = (audio) => {
     get selected() { return selected; },
     get has() { return (id) => items.includes(id); },
     get list() { return [...items]; },
+    reset() { items = []; selected = null; hovered = null; },
     add(id) {
       if (!items.includes(id)) items.push(id);
     },
@@ -53,7 +57,8 @@ export const createInventory = (audio) => {
     },
     slotAt(x, y) {
       if (x < SLOT_X || x > SLOT_X + SLOT_W || y < SLOT_Y || y > SLOT_Y + SLOT_H) return -1;
-      return Math.min(items.length - 1, Math.floor((x - SLOT_X) / (SLOT_W / 3)));
+      const index = Math.floor((x - SLOT_X) / (SLOT_W / SLOT_COUNT));
+      return index < items.length ? index : -1;
     },
     setHover(id) { hovered = id; },
     draw(ctx, t, world) {
@@ -71,9 +76,9 @@ export const createInventory = (audio) => {
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('INVENTORY', SLOT_X + SLOT_W / 2, SLOT_Y - 28);
-      for (let i = 0; i < 3; i++) {
-        const x = SLOT_X + i * (SLOT_W / 3) + 6;
-        const w = SLOT_W / 3 - 12;
+      for (let i = 0; i < SLOT_COUNT; i++) {
+        const x = SLOT_X + i * (SLOT_W / SLOT_COUNT) + 4;
+        const w = SLOT_W / SLOT_COUNT - 8;
         const id = items[i];
         const isSel = selected === id;
         const isHov = hovered === id;
@@ -168,6 +173,20 @@ function drawItemIcon(ctx, cx, cy, id, t) {
     ctx.beginPath(); ctx.moveTo(-2, -4); ctx.lineTo(-2, 4); ctx.stroke();
     ctx.fillStyle = '#f7ecd2';
     ctx.beginPath(); ctx.arc(-2, -13, 4, 0, 6.283); ctx.fill();
+  } else if (id === 'lens') {
+    ctx.shadowColor = 'rgba(153,228,255,.8)'; ctx.shadowBlur = 12;
+    const glass = ctx.createRadialGradient(-5, -8, 1, 0, 0, 20);
+    glass.addColorStop(0, '#fff8dd'); glass.addColorStop(.35, '#b9efff'); glass.addColorStop(1, '#477d9b');
+    ctx.fillStyle = glass; ctx.strokeStyle = '#e8c476'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(0, 0, 18, 0, 6.283); ctx.fill(); ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(-4, -5, 8, 3.7, 5.1); ctx.stroke();
+  } else if (id === 'rope') {
+    ctx.strokeStyle = '#c9a467'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-8, -18); ctx.bezierCurveTo(17, -19, 15, 5, -2, 4); ctx.bezierCurveTo(-17, 3, -16, 20, 7, 18); ctx.stroke();
+    ctx.strokeStyle = '#ead09a'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(-8, -18); ctx.bezierCurveTo(17, -19, 15, 5, -2, 4); ctx.stroke();
   }
   ctx.restore();
 }

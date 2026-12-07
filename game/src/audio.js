@@ -119,6 +119,29 @@ export const createAudio = () => {
         tone({ freq: 150 + i * 40, dur: 0.06, vol: 0.03, type: 'sine', time: i * 0.09 });
       }
     },
+    sequenceStep(step) {
+      const notes = [523.25, 659.25, 783.99];
+      const freq = notes[Math.max(0, Math.min(notes.length - 1, step - 1))];
+      tone({ freq, dur: 0.22, vol: 0.09, type: 'triangle' });
+      tone({ freq: freq * 2, dur: 0.32, vol: 0.035, type: 'sine', time: 0.04 });
+    },
+    sequenceWrong() {
+      tone({ freq: 180, endFreq: 105, dur: 0.24, vol: 0.1, type: 'square' });
+      tone({ freq: 92, endFreq: 62, dur: 0.3, vol: 0.06, type: 'sine', time: 0.08 });
+    },
+    clockStrike() {
+      softNoise({ dur: 0.04, vol: 0.12, freq: 2800 });
+      tone({ freq: 659.25, dur: 1.4, vol: 0.14, type: 'sine' });
+      tone({ freq: 988, dur: 1.1, vol: 0.07, type: 'sine', time: 0.015 });
+      tone({ freq: 1318.5, dur: 0.85, vol: 0.035, type: 'sine', time: 0.03 });
+    },
+    wind() {
+      for (let turn = 0; turn < 4; turn++) {
+        tone({ freq: 260 + turn * 32, endFreq: 210 + turn * 28, dur: 0.12, vol: 0.055, type: 'triangle', time: turn * 0.19 });
+        softNoise({ dur: 0.11, vol: 0.045, freq: 820, time: turn * 0.19 });
+      }
+      tone({ freq: 392, dur: 0.52, vol: 0.065, type: 'sine', time: 0.84 });
+    },
     tick() { tone({ freq: 1500, dur: 0.03, vol: 0.02, type: 'square' }); },
     chime() {
       const seq = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5, 1318.5];

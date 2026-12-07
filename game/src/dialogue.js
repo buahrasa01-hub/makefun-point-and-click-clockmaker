@@ -33,7 +33,7 @@ export const createDialogue = (audio) => {
       if (shown >= full.length && !onDone && queue.length === 1) loadNext();
     },
     sayNow(who, text, done = null) {
-      queue = [{ name: who, text, onDone: done }];
+      queue = [];
       shown = 0; visible = 1; onDone = done;
       name = who; full = text;
     },
