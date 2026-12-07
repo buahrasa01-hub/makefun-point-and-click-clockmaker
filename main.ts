@@ -22,12 +22,12 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-const authored = here;
+const clockmakerRoot = here;
 
 mkdirSync(out, { recursive: true });
-cpSync(join(authored, 'game'), join(out, 'game'), { recursive: true });
+cpSync(join(clockmakerRoot, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
-if (existsSync(join(authored, 'screenshots'))) cpSync(join(authored, 'screenshots'), join(out, 'screenshots'), { recursive: true });
+if (existsSync(join(clockmakerRoot, 'screenshots'))) cpSync(join(clockmakerRoot, 'screenshots'), join(out, 'screenshots'), { recursive: true });
 
 // The scorer's own caps (reference/gate.json): only text_max_bytes shapes the bytes; the others refuse an entry the
 // scorer would refuse (more than 4 screenshots or one over 256 KiB; more than 993 files in game/ or 48 MiB of game
