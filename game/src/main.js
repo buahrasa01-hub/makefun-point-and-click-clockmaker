@@ -292,7 +292,7 @@ function drawTitle(t) {
   // tiny gear ornaments either side of the title
   ctx.save();
   ctx.fillStyle = 'rgba(242,198,109,0.65)';
-  for (const gx of [-300, 300]) {
+  for (const gx of [-338, 338]) {
     ctx.translate(gx, -36);
     for (let i = 0; i < 8; i++) {
       ctx.rotate(6.283 / 8);
@@ -324,6 +324,7 @@ function drawTitle(t) {
   ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#f7ecd2';
   ctx.font = '600 22px Georgia, serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText('Begin', 640, 452);
   // controls hint
   ctx.fillStyle = 'rgba(250,238,210,0.55)';
@@ -368,12 +369,12 @@ function drawEnding(t) {
   ctx.fillStyle = '#f2c66d';
   ctx.font = '600 42px Georgia, serif';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText('The Last Bell', 0, -30);
+  ctx.fillText('The Last Bell', 0, -42);
   ctx.fillStyle = 'rgba(250,238,210,0.92)';
   ctx.font = 'italic 20px Georgia, serif';
-  ctx.fillText('The bells of the valley ring together, and the', 0, 12);
-  ctx.fillText('clockmaker\'s workshop is warm with lamplight once more.', 0, 42);
-  ctx.fillText('Wren smiles: the old clock has a voice again.', 0, 72);
+  ctx.fillText('The bells of the valley ring together, and the', 0, 2);
+  ctx.fillText('clockmaker\'s workshop is warm with lamplight once more.', 0, 30);
+  ctx.fillText('Wren smiles: the old clock has a voice again.', 0, 58);
   ctx.restore();
   // restart
   const pulse = 0.8 + 0.2 * Math.sin(t * 2.4);
@@ -388,6 +389,7 @@ function drawEnding(t) {
   ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#f7ecd2';
   ctx.font = '600 22px Georgia, serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText('Play Again', 640, 476);
   ctx.fillStyle = 'rgba(250,238,210,0.55)';
   ctx.font = 'italic 15px Georgia, serif';
