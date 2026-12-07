@@ -106,26 +106,25 @@ export const createLoftScene = () => {
       if (hotspot.id === 'cabinet' && world.cabinetOpen) continue;
       if (['lensItem', 'windingItem'].includes(hotspot.id) && (!world.cabinetOpen || (hotspot.id === 'lensItem' && world.lensTaken) || (hotspot.id === 'windingItem' && world.windingKeyTaken))) continue;
       const active = hotspot.id === hoverId;
+      const pulse = .64 + .36 * Math.sin(time * 2.4 + hotspot.x * .01);
+      const fx = hotspot.x + hotspot.w / 2;
+      const fy = hotspot.y + hotspot.h / 2;
       ctx.save();
-      ctx.strokeStyle = active ? 'rgba(255,224,139,.95)' : 'rgba(255,231,188,.48)';
-      ctx.lineWidth = active ? 3 : 1.5;
-      ctx.shadowColor = 'rgba(255,213,127,.6)';
-      ctx.shadowBlur = active ? 18 : 6;
-      ctx.beginPath();
-      ctx.roundRect(hotspot.x - 5, hotspot.y - 5, hotspot.w + 10, hotspot.h + 10, 12);
-      ctx.stroke();
-      if (active) {
+      ctx.fillStyle = `rgba(255,226,158,${active ? .94 : .5 + pulse * .2})`;
+      ctx.shadowColor = 'rgba(255,213,127,.72)'; ctx.shadowBlur = active ? 15 : 8;
+      ctx.beginPath(); ctx.arc(fx, fy, active ? 4 : 2.5, 0, Math.PI * 2); ctx.fill();
+      if (true) { // pill label always visible, storybook sign
         const label = hoverLabel || hotspot.label;
-        ctx.font = 'bold 18px Georgia,serif';
-        const width = ctx.measureText(label).width + 28;
+        ctx.font = '600 14px Georgia,serif';
+        const width = ctx.measureText(label).width + 20;
         const x = clamp(hotspot.x + hotspot.w / 2 - width / 2, 8, W - width - 8);
-        const y = Math.max(8, hotspot.y - 42);
+        const y = Math.max(8, hotspot.y - 30);
         ctx.fillStyle = 'rgba(22,15,33,.94)';
-        ctx.fillRect(x, y, width, 32);
-        ctx.strokeStyle = '#dfb565'; ctx.lineWidth = 1.5;
-        ctx.strokeRect(x, y, width, 32);
+        ctx.beginPath(); ctx.roundRect(x, y, width, 24, 12); ctx.fill();
+        ctx.strokeStyle = '#dfb565'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.roundRect(x, y, width, 24, 12); ctx.stroke();
         ctx.fillStyle = '#fff0ce'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(label, x + width / 2, y + 16);
+        ctx.fillText(label, x + width / 2, y + 12);
       }
       ctx.restore();
     }

@@ -127,7 +127,7 @@ export const createCharacter = () => {
       ctx.save();
       ctx.translate(x, y);
       ctx.scale(facing, 1);
-      if (world.mode === 'play') ctx.scale(1.6, 1.6);
+      if (world.mode === 'play') ctx.scale(1.45, 1.45);
 
       // shadow
       ctx.fillStyle = 'rgba(0,0,0,0.38)';
@@ -137,7 +137,7 @@ export const createCharacter = () => {
 
       // little lantern in Wren's off hand (painted light)
       const lanternX = -14;
-      const lanternY = -34 + breath * 0.5;
+      const lanternY = -16 + breath * 0.5;
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       ctx.fillStyle = 'rgba(255,190,90,0.12)';
@@ -180,7 +180,7 @@ export const createCharacter = () => {
       ctx.save();
       ctx.translate(0, -62 + walkBounce * 0.5);
       ctx.rotate(tilt * (facing < 0 ? 1 : 1));
-      const torso = vgradLocal(ctx, 0, -26, 0, 22, [[0, '#7e5c70'], [1, '#57405c']]);
+      const torso = vgradLocal(ctx, 0, -26, 0, 22, [[0, '#2e6f73'], [1, '#1d4a52']]);
       ctx.fillStyle = torso;
       rrLocal(ctx, -15, -26, 30, 48, 10);
       ctx.fill();
@@ -218,7 +218,8 @@ export const createCharacter = () => {
         const lift = Math.sin(actionP * Math.PI);
         frontArm = [8, -12 - lift * 4, 12, -30 - lift * 6];
       } else {
-        frontArm = [9 + armSwing, -10, 17 + armSwing * 1.3, -16];
+        // idle arm hangs naturally at her side, gentle sway while walking
+        frontArm = [13 + armSwing, 2, 16 + armSwing * 1.4, 14];
       }
       ctx.beginPath();
       ctx.moveTo(9, -14);

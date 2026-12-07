@@ -597,15 +597,24 @@ export const createScene = () => {
         ctx.shadowColor = `rgba(255,236,200,0.4)`;
         ctx.shadowBlur = 7;
       }
-      ctx.strokeStyle = `rgba(${col},${(0.5 + 0.45 * pulse).toFixed(3)})`;
-      ctx.lineWidth = active ? 3.5 : 2;
-      const pad = 6;
-      rr(ctx, hs.x - pad, hs.y - pad, hs.w + pad * 2, hs.h + pad * 2, 10);
-      ctx.stroke();
-      ctx.restore();
-      ctx.fillStyle = `rgba(255,214,120,${(0.09 * pulse).toFixed(3)})`;
-      rr(ctx, hs.x, hs.y, hs.w, hs.h, 8);
+      ctx.fillStyle = `rgba(${col},${active ? 0.95 : 0.45 + 0.3 * pulse})`;
+      ctx.beginPath();
+      ctx.arc(hs.x + hs.w / 2, hs.y + hs.h / 2, active ? 4.5 : 3, 0, Math.PI * 2);
       ctx.fill();
+      ctx.restore();
+      // small storybook pill label, like a painted sign — never a debug box
+      ctx.font = '600 13px Georgia, serif';
+      const lw = ctx.measureText(hs.label).width + 18;
+      const lx = clamp(hs.x + hs.w / 2 - lw / 2, 8, W - lw - 8);
+      const ly = Math.max(108, hs.y - 14);
+      ctx.fillStyle = active ? 'rgba(46,30,16,0.95)' : 'rgba(20,14,24,0.78)';
+      rr(ctx, lx, ly, lw, 22, 11); ctx.fill();
+      ctx.strokeStyle = active ? 'rgba(242,198,109,0.95)' : 'rgba(242,198,109,0.4)';
+      ctx.lineWidth = 1;
+      rr(ctx, lx, ly, lw, 22, 11); ctx.stroke();
+      ctx.fillStyle = '#f7ecd2';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(hs.label, lx + lw / 2, ly + 12);
     }
     if (hoverId) {
       const hs = HOTSPOTS.find((h) => h.id === hoverId);

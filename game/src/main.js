@@ -207,11 +207,11 @@ const drawVerbBar = (time) => {
 
 const drawObjective = () => {
   ctx.fillStyle = 'rgba(18,12,20,.78)'; ctx.strokeStyle = 'rgba(242,198,109,.42)'; ctx.lineWidth = 1.5;
-  roundRect(24, 24, 674, 70, 14); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#f2c66d'; ctx.font = 'bold 13px Georgia,serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-  ctx.fillText(`THE CLOCKMAKER’S LAST BELL  ·  ${world.sceneId.toUpperCase()}`, 44, 47);
-  ctx.fillStyle = '#f8ecd5'; ctx.font = 'italic 17px Georgia,serif';
-  ctx.fillText(currentObjective(world), 44, 73);
+  roundRect(24, 20, 560, 58, 14); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#f2c66d'; ctx.font = 'bold 12px Georgia,serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(`THE CLOCKMAKER’S LAST BELL  ·  ${world.sceneId.toUpperCase()}`, 42, 38);
+  ctx.fillStyle = '#f8ecd5'; ctx.font = 'italic 16px Georgia,serif';
+  ctx.fillText(currentObjective(world), 42, 60);
 };
 
 const drawTitle = (time) => {
