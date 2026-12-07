@@ -23,6 +23,7 @@ const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 const clockmakerRoot = here;
+export const clockmakerTitle = 'The Clockmaker Last Bell entry';
 
 mkdirSync(out, { recursive: true });
 cpSync(join(clockmakerRoot, 'game'), join(out, 'game'), { recursive: true });
